@@ -1,0 +1,95 @@
+<html>
+<body>
+
+<h2>Post Job</h2>
+
+<form method="POST">
+
+Job Title
+<input name="title"><br><br>
+
+Location
+<input name="location"><br><br>
+
+Required Skill
+<input name="skill"><br><br>
+
+Contact
+<input name="contact"><br><br>
+
+<button type="submit">Post Job</button>
+
+</form>
+
+<hr>
+
+<h3>Find Job by Skill</h3>
+
+<form action="/skill_match" method="POST">
+
+<input type="text" id="skill" name="skill" placeholder="Enter your skill">
+
+<button type="button" onclick="startVoice()">🎤 Voice</button>
+
+<button type="submit">Find Jobs</button>
+
+</form>
+
+<hr>
+
+<h3>🤖 AI Job Recommendation</h3>
+
+<form action="/ai_recommend" method="POST">
+
+<input name="skill" placeholder="Enter your skill">
+
+<button type="submit">Get AI Job Suggestions</button>
+
+</form>
+
+{% if message %}
+<h3>{{message}}</h3>
+{% endif %}
+
+<hr>
+
+<h2>Available Jobs</h2>
+
+{% for job in jobs %}
+
+<p>
+{{job.title}} <br>
+Location: {{job.location}} <br>
+Skill: {{job.skill}} <br>
+Contact: {{job.contact}}
+</p>
+
+<hr>
+
+{% endfor %}
+
+<button onclick="saveJobs()">Save Jobs Offline</button>
+
+<script>
+
+function saveJobs() {
+    localStorage.setItem("jobs_saved","true");
+    alert("Jobs saved offline");
+}
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const recognition = new SpeechRecognition();
+
+function startVoice(){
+    recognition.start();
+}
+
+recognition.onresult = function(event){
+    let text = event.results[0][0].transcript;
+    document.getElementById("skill").value = text;
+}
+
+</script>
+
+</body>
+</html>

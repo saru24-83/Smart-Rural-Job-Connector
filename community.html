@@ -1,0 +1,50 @@
+<html>
+<body>
+
+<h2>Community Help Request</h2>
+
+<form method="POST">
+
+Request (Plumber / Electrician etc)
+<input name="request"><br><br>
+
+Contact
+<input name="contact"><br><br>
+
+<button>Post Request</button>
+
+</form>
+
+<hr>
+
+<h3>Requests</h3>
+
+{% for p in posts %}
+
+<p>
+
+Request: {{p.request}} <br>
+Contact: {{p.contact}}
+
+</p>
+
+<hr>
+
+{% endfor %}
+
+<h3>Rate Worker</h3>
+
+<form method="POST" action="/rate_worker">
+
+Worker Name
+<input name="worker"><br><br>
+
+Rating (1-5)
+<input name="rating"><br><br>
+
+<button>Submit</button>
+
+</form>
+
+</body>
+</html>
